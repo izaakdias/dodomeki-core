@@ -1,0 +1,44 @@
+project_name = "predictive"
+environment  = "production"
+aws_region   = "sa-east-1"
+
+# Replace with the canonical production dashboard origin; localhost is rejected
+# by the production preflight.
+cors_allowed_origins = [
+  "https://app.replace-with-production-domain.example",
+]
+
+# Use a different state file and a unique suffix from staging.
+bucket_suffix        = "replace-with-production-account-or-suffix"
+event_retention_days = 90
+monthly_budget_usd   = 250
+alert_email          = "ops@replace-with-production-domain.example"
+api_throttling_burst_limit = 100
+api_throttling_rate_limit  = 50
+
+enable_rds                  = true
+enable_compute              = true
+enable_database_migration   = true
+enable_nat_gateway          = true
+enable_interface_vpc_endpoints = false
+enable_sagemaker_endpoint   = false
+enable_sagemaker_retraining = false
+
+# Supply production VPC/private subnets before applying.
+vpc_id               = "vpc-replace-me"
+private_subnet_ids   = ["subnet-replace-me-a", "subnet-replace-me-b"]
+db_security_group_id = null
+
+sagemaker_model_version = "replace-with-approved-model-version"
+
+# Store these values in AWS Secrets Manager; do not commit secret contents.
+stripe_secret_arn         = "arn:aws:secretsmanager:sa-east-1:ACCOUNT:secret:predictive/production/stripe-secret"
+stripe_webhook_secret_arn = "arn:aws:secretsmanager:sa-east-1:ACCOUNT:secret:predictive/production/stripe-webhook"
+stripe_price_ids_json     = "{\"starter\":\"price_replace_starter\",\"growth\":\"price_replace_growth\",\"scale\":\"price_replace_scale\"}"
+stripe_success_url        = "https://app.example.com/platform/?billing=success"
+stripe_cancel_url         = "https://app.example.com/platform/?billing=cancelled"
+
+# Apply only after review:
+# AWS_PROFILE=predictive-production terraform apply \
+#   -state=terraform-production.tfstate \
+#   -var-file=production.tfvars

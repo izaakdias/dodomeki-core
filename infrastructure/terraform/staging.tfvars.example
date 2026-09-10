@@ -1,0 +1,15 @@
+project_name = "predictive"
+environment  = "staging"
+aws_region   = "sa-east-1"
+
+# S3 bucket names are globally unique.
+bucket_suffix = "replace-with-account-or-random-suffix"
+
+# Keep false for the first bootstrap. Enable only after supplying private
+# subnet IDs and a database security group in the target VPC.
+enable_rds = false
+
+# Required only when enable_rds = true.
+vpc_id             = null
+private_subnet_ids = []
+db_security_group_id = null

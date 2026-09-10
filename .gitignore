@@ -1,0 +1,46 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Local configuration and data
+.env
+*.db
+*.sqlite
+*.sqlite3
+artifacts/
+.artifacts/
+crash.log
+
+# JavaScript
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# macOS/editor metadata
+.DS_Store
+._*
+.idea/
+.vscode/
+
+# Terraform and cloud-generated files
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+*.tfvars
+!*.tfvars.example
+
+# Reports and local captures
+coverage.xml
+test-artifacts/
