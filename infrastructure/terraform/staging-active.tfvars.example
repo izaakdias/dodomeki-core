@@ -1,0 +1,11 @@
+# Temporary overlay for an ephemeral staging validation window.
+# Apply after staging.tfvars, then return to dormant mode by applying only
+# staging.tfvars again.
+
+enable_rds                     = true
+enable_compute                 = true
+enable_database_migration      = true
+enable_nat_gateway             = true
+enable_interface_vpc_endpoints = false
+enable_sagemaker_endpoint      = false
+enable_sagemaker_retraining    = false
