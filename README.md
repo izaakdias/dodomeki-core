@@ -1,5 +1,7 @@
 # Dodomeki Core
 
+[![ci](https://github.com/izaakdias/dodomeki-core/actions/workflows/ci.yml/badge.svg)](https://github.com/izaakdias/dodomeki-core/actions/workflows/ci.yml)
+
 Open-source, AWS-optional machine-learning infrastructure for SaaS products.
 
 Dodomeki Core turns product events into explainable predictions and actions
@@ -49,7 +51,7 @@ Requires Python 3.11+.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev,ml]'
+python -m pip install -e '.[dev,ml,ops]'
 cp .env.example .env
 uvicorn services.api.app.main:app --reload
 ```
