@@ -1,7 +1,7 @@
 .PHONY: install dev worker test test-ml lint train-synthetic sdk-node-build terraform-validate
 
 install:
-	python -m pip install -e '.[dev,ml]'
+	python -m pip install -e '.[dev,ml,ops]'
 
 dev:
 	uvicorn services.api.app.main:app --reload
